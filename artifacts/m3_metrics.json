@@ -1,0 +1,145 @@
+{
+  "member": "Member 3 — Farm Growing-Condition Clustering",
+  "dataset": "data/crop_recommendation.csv",
+  "n_rows": 2176,
+  "features_used": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "label_excluded_during_fit": true,
+  "selected_model": "KMeans",
+  "selected_k": 7,
+  "selected_metrics": {
+    "inertia": 5187.74,
+    "silhouette": 0.3336,
+    "davies_bouldin": 1.1054,
+    "calinski_harabasz": 699.92
+  },
+  "post_hoc_external_validation": {
+    "adjusted_rand_index": 0.3371,
+    "normalized_mutual_info": 0.6739
+  },
+  "centroid_distance_p95": 2.5436,
+  "centroid_distance_max": 3.9381,
+  "k_selection_table": [
+    {
+      "K": 2,
+      "inertia": 11613.66,
+      "silhouette": 0.4163,
+      "davies_bouldin": 0.7974,
+      "calinski_harabasz": 677.33,
+      "min_cluster_size": 198,
+      "max_cluster_size": 1978
+    },
+    {
+      "K": 3,
+      "inertia": 9392.25,
+      "silhouette": 0.2518,
+      "davies_bouldin": 1.5108,
+      "calinski_harabasz": 675.55,
+      "min_cluster_size": 198,
+      "max_cluster_size": 1202
+    },
+    {
+      "K": 4,
+      "inertia": 8022.97,
+      "silhouette": 0.2553,
+      "davies_bouldin": 1.387,
+      "calinski_harabasz": 650.55,
+      "min_cluster_size": 198,
+      "max_cluster_size": 788
+    },
+    {
+      "K": 5,
+      "inertia": 6789.31,
+      "silhouette": 0.2924,
+      "davies_bouldin": 1.2815,
+      "calinski_harabasz": 674.92,
+      "min_cluster_size": 198,
+      "max_cluster_size": 620
+    },
+    {
+      "K": 6,
+      "inertia": 5978.77,
+      "silhouette": 0.305,
+      "davies_bouldin": 1.1927,
+      "calinski_harabasz": 671.69,
+      "min_cluster_size": 196,
+      "max_cluster_size": 569
+    },
+    {
+      "K": 7,
+      "inertia": 5187.74,
+      "silhouette": 0.3336,
+      "davies_bouldin": 1.1054,
+      "calinski_harabasz": 699.92,
+      "min_cluster_size": 197,
+      "max_cluster_size": 519
+    },
+    {
+      "K": 8,
+      "inertia": 4783.76,
+      "silhouette": 0.3273,
+      "davies_bouldin": 1.1322,
+      "calinski_harabasz": 676.45,
+      "min_cluster_size": 197,
+      "max_cluster_size": 424
+    },
+    {
+      "K": 9,
+      "inertia": 4420.96,
+      "silhouette": 0.3328,
+      "davies_bouldin": 1.0922,
+      "calinski_harabasz": 662.4,
+      "min_cluster_size": 94,
+      "max_cluster_size": 424
+    },
+    {
+      "K": 10,
+      "inertia": 4060.64,
+      "silhouette": 0.3495,
+      "davies_bouldin": 1.0531,
+      "calinski_harabasz": 662.11,
+      "min_cluster_size": 75,
+      "max_cluster_size": 388
+    }
+  ],
+  "dbscan_comparison": {
+    "sweep": [
+      {
+        "eps": 0.8,
+        "min_samples": 10,
+        "n_clusters": 9,
+        "noise_pct": 13.83,
+        "silhouette_non_noise": 0.3276
+      },
+      {
+        "eps": 1.0,
+        "min_samples": 10,
+        "n_clusters": 5,
+        "noise_pct": 4.46,
+        "silhouette_non_noise": 0.2681
+      },
+      {
+        "eps": 1.2,
+        "min_samples": 10,
+        "n_clusters": 3,
+        "noise_pct": 0.41,
+        "silhouette_non_noise": 0.2934
+      },
+      {
+        "eps": 1.5,
+        "min_samples": 10,
+        "n_clusters": 2,
+        "noise_pct": 0.0,
+        "silhouette_non_noise": 0.4163
+      }
+    ],
+    "deployment_note": "DBSCAN confirms dense crop-specific pockets at eps=0.8 (9 clusters, 14% transitional noise) and coarser macro-regimes at eps=1.2–1.5. KMeans (K=7) is deployed because it provides deterministic .predict() assignment for unseen farms plus centroid distance for OOD checks."
+  }
+}

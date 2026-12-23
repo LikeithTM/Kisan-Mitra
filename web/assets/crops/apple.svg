@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="apple">
+  <defs>
+    <radialGradient id="bg_apple" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#FEE2E2"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </radialGradient>
+    <filter id="sh_apple" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="240" height="180" rx="18" fill="url(#bg_apple)"/>
+  <ellipse cx="120" cy="144" rx="58" ry="10" fill="#0F172A" opacity="0.10"/>
+  <g filter="url(#sh_apple)">
+    <path d="M120 52 C120 36, 128 28, 136 26" stroke="#78350F" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M126 38 C142 26, 162 30, 164 44 C148 52, 132 48, 126 38Z" fill="#22C55E" stroke="#15803D" stroke-width="1.4"/><path d="M120 54 C96 42, 64 58, 68 96 C72 128, 96 148, 120 138 C144 148, 168 128, 172 96 C176 58, 144 42, 120 54Z" fill="#DC2626"/><path d="M94 64 C82 74, 78 96, 84 114" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round" opacity="0.55" fill="none"/><circle cx="102" cy="58" r="5" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <text x="120" y="167" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#1E293B" opacity="0.72">APPLE</text>
+</svg>

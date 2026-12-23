@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanMitra — Integrated Farm Advisory</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("kisanmitra-theme");
+        var theme = saved === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var savedLang = localStorage.getItem("kisanmitra-lang");
+        var lang = savedLang === "kn" ? "kn" : "en";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-lang", "en");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Cursor-Reactive Gemini Multicolor Ambient Background -->
+  <div id="gemini-bg" class="gemini-bg" aria-hidden="true">
+    <div class="gemini-orb orb-blue" id="orb-1"></div>
+    <div class="gemini-orb orb-violet" id="orb-2"></div>
+    <div class="gemini-orb orb-pink" id="orb-3"></div>
+    <div class="gemini-orb orb-cyan" id="orb-4"></div>
+  </div>
+
+  <!-- Happy Farmers Day Gemini-Palette Intro Splash (replays on every load/reload) -->
+  <div id="farmers-day-splash" class="farmers-splash" role="dialog" aria-label="Happy Farmers Day" aria-modal="true">
+    <div class="splash-stage">
+      <div class="splash-aura" aria-hidden="true"></div>
+      <div class="splash-particles" aria-hidden="true">
+        <span class="spark spark-star" style="--dx:-165px;--dy:-95px;--delay:0.08s;--color:#4285F4;--size:12px;"></span>
+        <span class="spark" style="--dx:160px;--dy:-88px;--delay:0.14s;--color:#EC4899;--size:9px;"></span>
+        <span class="spark spark-star" style="--dx:-135px;--dy:92px;--delay:0.18s;--color:#06B6D4;--size:11px;"></span>
+        <span class="spark" style="--dx:148px;--dy:86px;--delay:0.10s;--color:#7C3AED;--size:10px;"></span>
+        <span class="spark" style="--dx:-40px;--dy:-125px;--delay:0.22s;--color:#06B6D4;--size:8px;"></span>
+        <span class="spark spark-star" style="--dx:58px;--dy:-118px;--delay:0.06s;--color:#4285F4;--size:13px;"></span>
+        <span class="spark" style="--dx:-195px;--dy:8px;--delay:0.26s;--color:#7C3AED;--size:8px;"></span>
+        <span class="spark spark-star" style="--dx:198px;--dy:4px;--delay:0.20s;--color:#EC4899;--size:11px;"></span>
+        <span class="spark" style="--dx:-65px;--dy:116px;--delay:0.12s;--color:#EC4899;--size:7px;"></span>
+        <span class="spark" style="--dx:72px;--dy:118px;--delay:0.24s;--color:#4285F4;--size:8px;"></span>
+      </div>
+      <div class="splash-card">
+        <div class="splash-emblem" aria-hidden="true">
+          <svg viewBox="0 0 88 64" width="88" height="64" fill="none">
+            <defs>
+              <linearGradient id="gemSparkGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4285F4"/>
+                <stop offset="38%" stop-color="#7C3AED"/>
+                <stop offset="72%" stop-color="#EC4899"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+              <linearGradient id="leafSproutGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#06B6D4"/>
+                <stop offset="100%" stop-color="#4285F4"/>
+              </linearGradient>
+            </defs>
+            <!-- Gemini 4-point sparkle -->
+            <path class="emblem-star" d="M30 4C30 16 33 21 45 21C33 21 30 26 30 38C30 26 27 21 15 21C27 21 30 16 30 4Z" fill="url(#gemSparkGrad)"/>
+            <path class="emblem-star-sm" d="M16 35C16 40 17.5 42 22 42C17.5 42 16 44 16 49C16 44 14.5 42 10 42C14.5 42 16 40 16 35Z" fill="#7C3AED" fill-opacity="0.82"/>
+            <!-- Sprouting wheat / leaf -->
+            <g class="emblem-leaf">
+              <path d="M58 55V26" stroke="url(#leafSproutGrad)" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M58 38C58 29 50 24 43 24.5C43.5 32.5 49 38.2 58 38Z" fill="#06B6D4" fill-opacity="0.32" stroke="#06B6D4" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M58 31C58 22 66 17 74 17.5C73.5 25.5 67.5 31.2 58 31Z" fill="#4285F4" fill-opacity="0.30" stroke="#4285F4" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M58 46C58 40 64.5 36.5 70 37C69.5 42.5 65 46.2 58 46Z" fill="#EC4899" fill-opacity="0.28" stroke="#EC4899" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <h1 class="splash-title" data-i18n="splash.title">Happy Farmers Day</h1>
+        <p class="splash-sub" data-i18n="splash.sub">Celebrating the hands that feed us &bull; KisanMitra</p>
+        <span class="splash-hint" data-i18n="splash.hint">Click anywhere to continue</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M14 24V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M14 14C14 8.5 9.2 5.2 4.5 5.5C4.2 10.6 7.8 14.5 14 14Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M14 11C14 6.2 18.6 3.5 23.5 3.8C23.8 8.7 20.1 12.1 14 11Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" data-i18n="brand.name">KisanMitra</div>
+          <div class="brand-subtitle" data-i18n="brand.subtitle">Integrated Crop Yield, Suitability &amp; Agro-Climatic Advisory</div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Application views">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button class="tab-btn active" data-tab="advisory" role="tab" aria-selected="true" data-i18n="nav.advisory">Farm Advisory</button>
+        <button class="tab-btn" data-tab="simulation" role="tab" aria-selected="false" data-i18n="nav.simulation">Simulation Mode</button>
+        <button class="tab-btn" data-tab="whatif" role="tab" aria-selected="false" data-i18n="nav.whatif">What-If Explorer</button>
+        <button class="tab-btn" data-tab="batch" role="tab" aria-selected="false" data-i18n="nav.batch">Unseen Batch</button>
+        <button class="tab-btn" data-tab="transparency" role="tab" aria-selected="false" data-i18n="nav.transparency">Transparency &amp; Ethics</button>
+      </nav>
+
+      <div class="topbar-right">
+        <span id="health-pill" class="health-pill loading">
+          <span class="dot"></span>
+          <span id="health-text" data-i18n="health.loading">Loading models…</span>
+        </span>
+        <select id="lang-select" class="theme-select" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        </select>
+        <select id="theme-select" class="theme-select" aria-label="Select theme">
+          <option value="light" data-i18n="theme.light">Light Theme</option>
+          <option value="dark" data-i18n="theme.dark">Dark Theme</option>
+        </select>
+        <a href="/docs" target="_blank" rel="noopener" class="api-link" data-i18n="topbar.api_spec" title="Open interactive OpenAPI Swagger documentation">API Spec</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: FARM ADVISORY -->
+    <section id="tab-advisory" class="tab-panel active" role="tabpanel">
+      <div class="workspace-grid">
+        <!-- Left Control Rail -->
+        <aside class="control-rail card">
+          <div class="rail-header">
+            <h2 data-i18n="adv.inputs_title">Farm Inputs</h2>
+            <p class="muted-sm" data-i18n="adv.inputs_sub">Unified parameters mapped across all 3 saved pipelines.</p>
+          </div>
+
+          <div class="preset-block">
+            <div class="section-label" data-i18n="adv.presets_label">Live Demo Presets</div>
+            <div id="preset-buttons" class="preset-list"></div>
+          </div>
+
+          <form id="farm-form" autocomplete="off">
+            <div class="form-section">
+              <div class="section-label"><span data-i18n="adv.section.m1">Cultivation &amp; Yield</span> <span class="tag" data-i18n="tag.m1">Member 1</span></div>
+              <div class="field-grid">
+                <label class="field span-2">
+                  <span data-i18n="field.state">State</span>
+                  <select id="inp-State" name="State"></select>
+                </label>
+                <label class="field span-2">
+                  <span data-i18n="field.crop">Planned Crop</span>
+                  <select id="inp-Crop" name="Crop"></select>
+                </label>
+                <label class="field">
+                  <span data-i18n="field.season">Season</span>
+                  <select id="inp-Season" name="Season"></select>
+                </label>
+                <label class="field">
+                  <span data-i18n="field.year">Crop Year</span>
+                  <input type="number" id="inp-Crop_Year" name="Crop_Year" step="1" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.area">Area (ha)</span>
+                  <input type="number" id="inp-Area" name="Area" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.annual_rain">Annual Rain (mm)</span>
+                  <input type="number" id="inp-Annual_Rainfall" name="Annual_Rainfall" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.fertilizer">Fertilizer (kg/ha)</span>
+                  <input type="number" id="inp-Fertilizer_per_ha" name="Fertilizer_per_ha" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.pesticide">Pesticide (kg/ha)</span>
+                  <input type="number" id="inp-Pesticide_per_ha" name="Pesticide_per_ha" step="any" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-label"><span data-i18n="adv.section.m23">Soil &amp; Climate Profile</span> <span class="tag" data-i18n="tag.m23">Members 2 &amp; 3</span></div>
+              <div class="field-grid">
+                <label class="field">
+                  <span data-i18n="field.N">Nitrogen N (mg/kg)</span>
+                  <input type="number" id="inp-N" name="N" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.P">Phosphorus P (mg/kg)</span>
+                  <input type="number" id="inp-P" name="P" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.K">Potassium K (mg/kg)</span>
+                  <input type="number" id="inp-K" name="K" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.ph">Soil pH</span>
+                  <input type="number" id="inp-ph" name="ph" step="0.1" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.temp">Temperature (C)</span>
+                  <input type="number" id="inp-temperature" name="temperature" step="0.1" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.humidity">Humidity (%)</span>
+                  <input type="number" id="inp-humidity" name="humidity" step="0.5" />
+                </label>
+                <label class="field span-2">
+                  <span data-i18n="field.rainfall">Seasonal Rainfall (mm)</span>
+                  <input type="number" id="inp-rainfall" name="rainfall" step="any" />
+                </label>
+              </div>
+            </div>
+
+            <div class="rail-actions">
+              <button type="submit" id="btn-run-predict" class="btn btn-primary" data-i18n="btn.run_predict">Run Advisory Analysis</button>
+              <button type="button" id="btn-reset" class="btn btn-secondary" data-i18n="btn.reset">Reset Defaults</button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Right Results Canvas -->
+        <div id="advisory-results-canvas" class="results-canvas">
+          <div id="advisory-results-veil" class="results-expand-veil" aria-hidden="true"></div>
+          <!-- Reliability / OOD Strip -->
+          <div id="ood-strip" class="card ood-strip normal">
+            <div class="ood-strip-main">
+              <div class="ood-left">
+                <span id="ood-badge" class="pill pill-normal">NORMAL</span>
+                <span id="ood-summary" class="ood-summary" data-i18n="ood.ready">Ready to evaluate farm profile.</span>
+              </div>
+              <div class="ood-right">
+                <span id="latency-badge" class="muted-xs tabular">— ms</span>
+                <button type="button" id="btn-toggle-flags" class="btn-link" data-i18n="btn.view_details" hidden>View details</button>
+              </div>
+            </div>
+            <div id="ood-drawer" class="ood-drawer" hidden>
+              <ul id="ood-flag-list"></ul>
+            </div>
+          </div>
+
+          <!-- 3-Pillar KPI Row -->
+          <div class="kpi-row">
+            <article class="card kpi-card accent-1">
+              <div class="kpi-eyebrow" data-i18n="kpi.m1.eyebrow">Member 1 · Predicted Yield</div>
+              <div class="kpi-value-row">
+                <span id="kpi-yield" class="kpi-value tabular">—</span>
+                <span id="kpi-yield-unit" class="kpi-unit">tonnes/ha</span>
+              </div>
+              <div id="kpi-yield-range" class="kpi-meta tabular">Expected range: —</div>
+              <div id="kpi-yield-model" class="kpi-sub">Model: —</div>
+            </article>
+
+            <article class="card kpi-card accent-2">
+              <div class="kpi-eyebrow" data-i18n="kpi.m2.eyebrow">Member 2 · Crop Suitability</div>
+              <div class="kpi-value-row">
+                <span id="kpi-crop" class="kpi-value">—</span>
+              </div>
+              <div id="kpi-crop-conf" class="kpi-meta tabular">Confidence: —</div>
+              <div id="kpi-crop-runner" class="kpi-sub">Runner-up: —</div>
+            </article>
+
+            <article class="card kpi-card accent-3">
+              <div class="kpi-eyebrow" data-i18n="kpi.m3.eyebrow">Member 3 · Farm Profile Cluster</div>
+              <div class="kpi-cluster-name" id="kpi-cluster-name">—</div>
+              <div id="kpi-cluster-share" class="kpi-meta tabular">Population share: —</div>
+              <div id="kpi-cluster-peer" class="kpi-sub tabular">Peer avg yield: —</div>
+            </article>
+          </div>
+
+          <!-- Side-by-Side SVG Charts -->
+          <div class="charts-grid">
+            <article class="card chart-card">
+              <div class="card-header-row">
+                <div>
+                  <h3 data-i18n="chart.top3.title">Top-3 Crop Class Probabilities</h3>
+                  <p class="muted-xs" data-i18n="chart.top3.sub">Member 2 calibrated probability distribution</p>
+                </div>
+                <span id="match-pill" class="pill pill-neutral">—</span>
+              </div>
+              <div id="chart-top3" class="svg-container"></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header-row">
+                <div>
+                  <h3 data-i18n="chart.peer.title">Your Farm vs. Cluster Peer Average</h3>
+                  <p class="muted-xs" data-i18n="chart.peer.sub">Ratio to assigned cluster mean (dashed line = 100%)</p>
+                </div>
+                <div class="legend-inline">
+                  <span><i class="swatch ok"></i><span data-i18n="chart.peer.legend_ok">Within 25%</span></span>
+                  <span><i class="swatch dev"></i><span data-i18n="chart.peer.legend_dev">&ge;25% shift</span></span>
+                </div>
+              </div>
+              <div id="chart-peer" class="svg-container"></div>
+            </article>
+          </div>
+
+          <!-- Synthesized Agronomic Guidance -->
+          <article class="card guidance-card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="guidance.title">Synthesized Agronomic Guidance</h3>
+                <p id="guidance-summary" class="muted-sm" data-i18n="guidance.sub">Combines yield benchmark, crop suitability, soil/weather checks, and peer cluster deviation.</p>
+              </div>
+              <div class="guidance-actions">
+                <span id="risk-badge" class="pill pill-normal" data-i18n="risk.low">LOW RISK</span>
+                <button type="button" id="btn-download-html" class="btn btn-primary btn-sm" data-i18n="btn.download_html">Download HTML Report</button>
+              </div>
+            </div>
+            <ul id="guidance-list" class="guidance-list"></ul>
+          </article>
+
+          <!-- Responsible AI Footer -->
+          <footer id="advisory-disclaimer" class="card disclaimer-card"></footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 3D SIMULATION MODE -->
+    <section id="tab-simulation" class="tab-panel" role="tabpanel">
+      <div id="sim-stage-card" class="card sim-stage-card">
+        <div class="sim-stage-topbar">
+          <div class="sim-quick-pills" role="group" aria-label="Select 3D scene element">
+            <button type="button" class="sim-pill" data-sim-open="plant" data-i18n="sim.pill.plant">Plant</button>
+            <button type="button" class="sim-pill" data-sim-open="soil" data-i18n="sim.pill.soil">Soil</button>
+            <button type="button" class="sim-pill" data-sim-open="sun" data-i18n="sim.pill.sun">Sun</button>
+            <button type="button" class="sim-pill" data-sim-open="clouds" data-i18n="sim.pill.clouds">Clouds</button>
+          </div>
+          <div class="sim-stage-controls">
+            <span id="sim-weather-badge" class="pill pill-normal sim-weather-badge" data-i18n="sim.weather.sunny">Sunny</span>
+            <button type="button" id="btn-sim-audio" class="btn btn-secondary btn-sm sim-glass-btn" aria-pressed="false" data-i18n-title="sim.audio.title" title="Toggle procedural Web Audio thunder sound" data-i18n="sim.audio.off">Thunder Audio: Off</button>
+            <button type="button" id="btn-sim-reset-cam" class="btn btn-secondary btn-sm sim-glass-btn" data-i18n="sim.reset_cam">Reset View</button>
+            <button type="button" id="sim-fullscreen-btn" class="btn btn-secondary btn-sm sim-glass-btn sim-fs-btn" aria-pressed="false" title="Toggle Fullscreen">
+              <svg class="icon-expand" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <svg class="icon-compress" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/>
+                <line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span id="sim-fs-label" data-i18n="sim.fullscreen">Fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-canvas-stage">
+          <div id="sim-canvas-wrap" class="sim-canvas-wrap" aria-label="Interactive 3D farm simulation"></div>
+          <div class="sim-canvas-hint" data-i18n="sim.hint">Drag to orbit &bull; Scroll to zoom &bull; Click Plant, Soil, Sun, or Clouds</div>
+          <div id="sim-hover-tip" class="sim-hover-tip" hidden></div>
+
+          <!-- In-Fullscreen Results Overlay Drawer (shown on Calculate Now while in Fullscreen) -->
+          <div id="sim-fs-results" class="sim-fs-results" role="dialog" aria-label="Simulation Results" hidden>
+            <div class="sim-popover-header">
+              <div class="sim-fs-head-left">
+                <span id="sim-fs-ood-badge" class="pill pill-normal">NORMAL</span>
+                <h3 data-i18n="sim.fs.title">Simulation Prediction</h3>
+              </div>
+              <button type="button" id="btn-sim-fs-close" class="sim-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="sim-fs-body">
+              <div class="sim-fs-hero">
+                <div class="sim-fs-art">
+                  <img id="sim-fs-crop-img" src="/static/assets/crops/default.svg" alt="Recommended crop" />
+                </div>
+                <div class="sim-fs-hero-info">
+                  <div class="kpi-eyebrow" data-i18n="kpi.m2.sim_eyebrow">Member 2 &bull; Recommended Crop to Grow</div>
+                  <div id="sim-fs-rec-crop" class="sim-fs-crop">—</div>
+                  <div id="sim-fs-rec-conf" class="muted-xs tabular">—</div>
+                  <span id="sim-fs-match-pill" class="pill pill-neutral">—</span>
+                </div>
+              </div>
+              <div class="sim-fs-metrics">
+                <div class="sim-fs-metric">
+                  <div class="kpi-eyebrow" data-i18n="kpi.m1.eyebrow">Member 1 · Predicted Yield</div>
+                  <div class="sim-fs-mval tabular"><span id="sim-fs-yield">—</span> <small id="sim-fs-yield-unit"></small></div>
+                </div>
+                <div class="sim-fs-metric">
+                  <div class="kpi-eyebrow" data-i18n="kpi.m3.eyebrow">Member 3 · Farm Profile Cluster</div>
+                  <div id="sim-fs-cluster" class="sim-fs-mval-sm">—</div>
+                </div>
+              </div>
+              <div class="sim-fs-guidance">
+                <div class="sim-fs-ghead">
+                  <strong data-i18n="guidance.title">Synthesized Agronomic Guidance</strong>
+                  <span id="sim-fs-risk-badge" class="pill pill-normal">—</span>
+                </div>
+                <p id="sim-fs-guidance-summary" class="muted-xs"></p>
+                <ul id="sim-fs-guidance-list" class="sim-fs-glist"></ul>
+              </div>
+            </div>
+            <div class="sim-fs-footer">
+              <button type="button" id="btn-sim-fs-full" class="btn btn-primary btn-sm" data-i18n="sim.fs.view_full">View Full Analytics</button>
+              <button type="button" id="btn-sim-fs-dismiss" class="btn btn-secondary btn-sm" data-i18n="sim.fs.close">Close</button>
+            </div>
+          </div>
+
+          <!-- Popover 1: Plant -->
+          <div id="sim-popover-plant" class="sim-popover" role="dialog" aria-label="Plant Type Selector" hidden>
+            <div class="sim-popover-header">
+              <div>
+                <span class="sim-popover-eyebrow" data-i18n="sim.pop.plant.eyebrow">3D Plant Element</span>
+                <h3 data-i18n="sim.pop.plant.title">Select Plant Type</h3>
+              </div>
+              <button type="button" class="sim-close-btn" data-sim-close aria-label="Close">&times;</button>
+            </div>
+            <div class="sim-popover-body">
+              <label class="field">
+                <span data-i18n="field.crop">Planned Crop</span>
+                <select id="sim-plant-crop"></select>
+              </label>
+              <div class="sim-archetype-chip">
+                <span class="muted-xs" data-i18n="sim.pop.plant.silhouette">3D Silhouette:</span>
+                <strong id="sim-archetype-label">Grain Stalks</strong>
+              </div>
+              <p class="muted-xs" data-i18n="sim.pop.plant.note">Synced automatically with the Planned Crop field inside the Soil popover.</p>
+            </div>
+          </div>
+
+          <!-- Popover 2: Soil & Cultivation -->
+          <div id="sim-popover-soil" class="sim-popover" role="dialog" aria-label="Soil and Cultivation Inputs" hidden>
+            <div class="sim-popover-header">
+              <div>
+                <span class="sim-popover-eyebrow" data-i18n="sim.pop.soil.eyebrow">3D Soil Island</span>
+                <h3 data-i18n="sim.pop.soil.title">Cultivation &amp; Soil Inputs</h3>
+              </div>
+              <button type="button" class="sim-close-btn" data-sim-close aria-label="Close">&times;</button>
+            </div>
+            <div class="sim-popover-body">
+              <div class="field-grid">
+                <label class="field span-2">
+                  <span data-i18n="field.state">State</span>
+                  <select id="sim-soil-State"></select>
+                </label>
+                <label class="field span-2">
+                  <span data-i18n="field.crop">Planned Crop</span>
+                  <select id="sim-soil-Crop"></select>
+                </label>
+                <label class="field">
+                  <span data-i18n="field.year">Crop Year</span>
+                  <input type="number" id="sim-soil-Crop_Year" step="1" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.area">Area (ha)</span>
+                  <input type="number" id="sim-soil-Area" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.fertilizer">Fertilizer (kg/ha)</span>
+                  <input type="number" id="sim-soil-Fertilizer_per_ha" step="any" />
+                </label>
+                <label class="field">
+                  <span data-i18n="field.pesticide">Pesticide (kg/ha)</span>
+                  <input type="number" id="sim-soil-Pesticide_per_ha" step="any" />
+                </label>
+              </div>
+              <details class="sim-chem-details">
+                <summary data-i18n="sim.pop.soil.chem">Soil Chemistry (N, P, K, pH)</summary>
+                <div class="field-grid" style="margin-top:8px;">
+                  <label class="field">
+                    <span data-i18n="field.N_short">Nitrogen N</span>
+                    <input type="number" id="sim-soil-N" step="any" />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.P_short">Phosphorus P</span>
+                    <input type="number" id="sim-soil-P" step="any" />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.K_short">Potassium K</span>
+                    <input type="number" id="sim-soil-K" step="any" />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="field.ph">Soil pH</span>
+                    <input type="number" id="sim-soil-ph" step="0.1" />
+                  </label>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Popover 3: Sun (Temperature) -->
+          <div id="sim-popover-sun" class="sim-popover" role="dialog" aria-label="Sun Temperature Controls" hidden>
+            <div class="sim-popover-header">
+              <div>
+                <span class="sim-popover-eyebrow" data-i18n="sim.pop.sun.eyebrow">3D Sun Element</span>
+                <h3 data-i18n="sim.pop.sun.title">Temperature Settings</h3>
+              </div>
+              <button type="button" class="sim-close-btn" data-sim-close aria-label="Close">&times;</button>
+            </div>
+            <div class="sim-popover-body">
+              <div class="sim-slider-row">
+                <label class="field span-2">
+                  <span data-i18n="field.temp">Temperature (C)</span>
+                  <input type="range" id="sim-sun-temp-range" min="8" max="46" step="0.5" />
+                </label>
+                <input type="number" id="sim-sun-temperature" class="sim-num-compact" step="0.5" />
+              </div>
+              <div class="sim-thermal-row">
+                <span id="sim-temp-band" class="pill pill-normal">Optimal (20–32 C)</span>
+              </div>
+              <p class="muted-xs" data-i18n="sim.pop.sun.note">Sun hue shifts live from cool pale gold (&lt;20 C) to warm yellow (20–32 C) and amber-orange (&gt;32 C).</p>
+            </div>
+          </div>
+
+          <!-- Popover 4: Clouds (Rainfall, Season, Humidity) -->
+          <div id="sim-popover-clouds" class="sim-popover" role="dialog" aria-label="Clouds Rainfall and Season Controls" hidden>
+            <div class="sim-popover-header">
+              <div>
+                <span class="sim-popover-eyebrow" data-i18n="sim.pop.clouds.eyebrow">3D Clouds &amp; Rain</span>
+                <h3 data-i18n="sim.pop.clouds.title">Rainfall &amp; Season</h3>
+              </div>
+              <button type="button" class="sim-close-btn" data-sim-close aria-label="Close">&times;</button>
+            </div>
+            <div class="sim-popover-body">
+              <div class="sim-slider-row">
+                <label class="field span-2">
+                  <span data-i18n="field.annual_rain_full">Annual Rainfall (mm)</span>
+                  <input type="range" id="sim-clouds-rain-range" min="0" max="3500" step="20" />
+                </label>
+                <input type="number" id="sim-clouds-rainfall" class="sim-num-compact" step="10" />
+              </div>
+              <p id="sim-rain-note" class="muted-xs">Mapped seasonal soil rainfall: ~198 mm (for Member 2 &amp; 3 suitability).</p>
+              <label class="field">
+                <span data-i18n="field.season">Season</span>
+                <select id="sim-clouds-Season"></select>
+              </label>
+              <div class="sim-slider-row">
+                <label class="field span-2">
+                  <span data-i18n="field.humidity">Humidity (%)</span>
+                  <input type="range" id="sim-clouds-hum-range" min="10" max="100" step="1" />
+                </label>
+                <input type="number" id="sim-clouds-humidity" class="sim-num-compact" step="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Dock -->
+        <div class="sim-dock">
+          <div id="sim-summary-strip" class="sim-summary-strip tabular"></div>
+          <button type="button" id="btn-sim-calculate" class="btn btn-sim-calc" data-i18n="sim.btn.calc">Calculate Now</button>
+        </div>
+      </div>
+
+      <!-- Simulation Output Showcase (revealed on Calculate Now) -->
+      <div id="sim-results" class="results-canvas" hidden>
+        <div id="sim-ood-strip" class="card ood-strip normal">
+          <div class="ood-strip-main">
+            <div class="ood-left">
+              <span id="sim-ood-badge" class="pill pill-normal">NORMAL</span>
+              <span id="sim-ood-summary" class="ood-summary" data-i18n="sim.ood.done">Simulation complete.</span>
+            </div>
+            <div class="ood-right">
+              <span id="sim-latency-badge" class="muted-xs tabular">— ms</span>
+              <button type="button" id="btn-sim-toggle-flags" class="btn-link" data-i18n="btn.view_details" hidden>View details</button>
+            </div>
+          </div>
+          <div id="sim-ood-drawer" class="ood-drawer" hidden>
+            <ul id="sim-ood-flag-list"></ul>
+          </div>
+        </div>
+
+        <div class="sim-hero-grid">
+          <!-- Hero Recommended Crop Card (Member 2 + Botanical SVG Artwork) -->
+          <article class="card sim-hero-card">
+            <div class="crop-art-frame">
+              <img id="sim-crop-img" src="/static/assets/crops/default.svg" alt="Recommended crop illustration" />
+            </div>
+            <div class="sim-hero-content">
+              <div class="kpi-eyebrow" data-i18n="kpi.m2.sim_eyebrow">Member 2 &bull; Recommended Crop to Grow</div>
+              <div id="sim-rec-crop" class="sim-hero-crop">—</div>
+              <div id="sim-rec-conf" class="kpi-meta tabular">Suitability confidence: —</div>
+              <div class="sim-hero-badges">
+                <span id="sim-match-pill" class="pill pill-neutral">—</span>
+                <span id="sim-runner-pill" class="pill pill-neutral tabular">Runner-up: —</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Side-by-Side Core KPI Cards (M1 + M3) -->
+          <div class="sim-kpi-stack">
+            <article class="card kpi-card accent-1">
+              <div class="kpi-eyebrow" data-i18n="kpi.m1.eyebrow">Member 1 &bull; Predicted Yield</div>
+              <div class="kpi-value-row">
+                <span id="sim-kpi-yield" class="kpi-value tabular">—</span>
+                <span id="sim-kpi-yield-unit" class="kpi-unit">tonnes/ha</span>
+              </div>
+              <div id="sim-kpi-yield-range" class="kpi-meta tabular">Expected range: —</div>
+              <div id="sim-kpi-yield-model" class="kpi-sub">Model: —</div>
+            </article>
+
+            <article class="card kpi-card accent-3">
+              <div class="kpi-eyebrow" data-i18n="kpi.m3.eyebrow">Member 3 &bull; Farm Profile Cluster</div>
+              <div id="sim-kpi-cluster-name" class="kpi-cluster-name">—</div>
+              <div id="sim-kpi-cluster-share" class="kpi-meta tabular">Population share: —</div>
+              <div id="sim-kpi-cluster-peer" class="kpi-sub tabular">Peer avg yield: —</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Reused SVG Analytics Charts -->
+        <div class="charts-grid">
+          <article class="card chart-card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="chart.top3.title">Top-3 Crop Class Probabilities</h3>
+                <p class="muted-xs" data-i18n="chart.top3.sub">Member 2 calibrated probability distribution</p>
+              </div>
+            </div>
+            <div id="sim-chart-top3" class="svg-container"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header-row">
+              <div>
+                <h3 data-i18n="chart.peer.title">Your Farm vs. Cluster Peer Average</h3>
+                <p class="muted-xs" data-i18n="chart.peer.sub">Ratio to assigned cluster mean (dashed line = 100%)</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="swatch ok"></i><span data-i18n="chart.peer.legend_ok">Within 25%</span></span>
+                <span><i class="swatch dev"></i><span data-i18n="chart.peer.legend_dev">&ge;25% shift</span></span>
+              </div>
+            </div>
+            <div id="sim-chart-peer" class="svg-container"></div>
+          </article>
+        </div>
+
+        <!-- Synthesized Agronomic Guidance -->
+        <article class="card guidance-card">
+          <div class="card-header-row">
+            <div>
+              <h3 data-i18n="guidance.title">Synthesized Agronomic Guidance</h3>
+              <p id="sim-guidance-summary" class="muted-sm" data-i18n="guidance.sim_sub">Simulation advisory combining yield forecast, crop suitability, and cluster benchmark.</p>
+            </div>
+            <div class="guidance-actions">
+              <span id="sim-risk-badge" class="pill pill-normal" data-i18n="risk.low">LOW RISK</span>
+              <button type="button" id="btn-sim-download-html" class="btn btn-primary btn-sm" data-i18n="btn.download_html_full">Download HTML Advisory Report</button>
+            </div>
+          </div>
+          <ul id="sim-guidance-list" class="guidance-list"></ul>
+        </article>
+
+        <footer id="sim-disclaimer" class="card disclaimer-card"></footer>
+      </div>
+    </section>
+
+    <!-- TAB 2: WHAT-IF SENSITIVITY EXPLORER -->
+    <section id="tab-whatif" class="tab-panel" role="tabpanel">
+      <div class="card toolbar-card">
+        <div class="toolbar-row">
+          <div class="toolbar-title">
+            <h2 data-i18n="wi.title">What-If Sensitivity Explorer</h2>
+            <p class="muted-sm" data-i18n="wi.sub">Sweep any numeric parameter using the active farm profile from Farm Advisory.</p>
+          </div>
+          <div class="toolbar-controls">
+            <label class="inline-field">
+              <span data-i18n="wi.param">Parameter</span>
+              <select id="whatif-feature"></select>
+            </label>
+            <label class="inline-field">
+              <span data-i18n="wi.points">Points</span>
+              <select id="whatif-points">
+                <option value="11">11</option>
+                <option value="15" selected>15</option>
+                <option value="21">21</option>
+                <option value="25">25</option>
+              </select>
+            </label>
+            <button type="button" id="btn-run-whatif" class="btn btn-primary" data-i18n="wi.run">Run Sensitivity Sweep</button>
+          </div>
+        </div>
+        <div id="whatif-active-farm" class="context-strip"></div>
+      </div>
+
+      <div class="kpi-row kpi-row-4">
+        <div class="card mini-kpi">
+          <div class="kpi-eyebrow" data-i18n="wi.minmax">Yield Min / Max</div>
+          <div id="wi-minmax" class="mini-kpi-val tabular">—</div>
+        </div>
+        <div class="card mini-kpi">
+          <div class="kpi-eyebrow" data-i18n="wi.spread">Total Yield Spread</div>
+          <div id="wi-spread" class="mini-kpi-val tabular">—</div>
+        </div>
+        <div class="card mini-kpi">
+          <div class="kpi-eyebrow" data-i18n="wi.crop_shifts">Crop Transitions</div>
+          <div id="wi-crop-shifts" class="mini-kpi-val tabular">—</div>
+        </div>
+        <div class="card mini-kpi">
+          <div class="kpi-eyebrow" data-i18n="wi.cluster_shifts">Cluster Transitions</div>
+          <div id="wi-cluster-shifts" class="mini-kpi-val tabular">—</div>
+        </div>
+      </div>
+
+      <article class="card chart-card">
+        <div class="card-header-row">
+          <div>
+            <h3 id="whatif-chart-title" data-i18n="wi.chart_title">Predicted Yield Sensitivity Curve</h3>
+            <p class="muted-xs" data-i18n="wi.chart_sub">Hover any point along the curve for exact yield, suitability pick, and cluster assignment.</p>
+          </div>
+          <span id="whatif-bounds-pill" class="pill pill-neutral tabular">Bounds: —</span>
+        </div>
+        <div id="chart-whatif" class="svg-container svg-tall"></div>
+      </article>
+
+      <article class="card table-card">
+        <div class="card-header-row">
+          <h3 data-i18n="wi.table_title">Sweep Point Breakdown</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th id="wi-col-feat" data-i18n="wi.th.feat">Feature Value</th>
+                <th data-i18n="wi.th.yield">Predicted Yield</th>
+                <th data-i18n="wi.th.crop">Recommended Crop</th>
+                <th data-i18n="wi.th.conf">Confidence</th>
+                <th data-i18n="wi.th.cluster">Cluster</th>
+                <th data-i18n="wi.th.ood">OOD Status</th>
+              </tr>
+            </thead>
+            <tbody id="whatif-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: UNSEEN BATCH EVALUATION -->
+    <section id="tab-batch" class="tab-panel" role="tabpanel">
+      <div class="card toolbar-card">
+        <div class="toolbar-row">
+          <div class="toolbar-title">
+            <h2 data-i18n="batch.title">Unseen Batch Evaluation</h2>
+            <p class="muted-sm" data-i18n="batch.sub">Evaluate the held-out 26-farm benchmark or upload your own CSV for live judge testing.</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" id="btn-run-default-batch" class="btn btn-primary" data-i18n="batch.run_default">Run Held-Out 26-Farm Test Set</button>
+            <button type="button" id="btn-download-batch-csv" class="btn btn-secondary" data-i18n="batch.download_csv" disabled>Download Predictions CSV</button>
+          </div>
+        </div>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload CSV file">
+          <input type="file" id="batch-file-input" accept=".csv" hidden />
+          <div class="drop-zone-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div>
+              <strong data-i18n="batch.drop_title">Drag &amp; drop a CSV file here</strong> <span data-i18n="batch.drop_or">or</span> <span class="browse-link" data-i18n="batch.drop_browse">browse your computer</span>
+              <div class="muted-xs" data-i18n="batch.drop_note">Accepts farm feature CSVs (up to 500 rows). Missing fields are safely imputed with training medians.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row kpi-row-4">
+        <div class="card mini-kpi">
+          <div class="kpi-eyebrow" data-i18n="batch.kpi.total">Total Farms</div>
+          <div id="batch-total" class="mini-kpi-val tabular">—</div>
+        </div>
+        <div class="card mini-kpi accent-normal">
+          <div class="kpi-eyebrow" data-i18n="batch.kpi.normal">Normal</div>
+          <div id="batch-normal" class="mini-kpi-val tabular">—</div>
+        </div>
+        <div class="card mini-kpi accent-caution">
+          <div class="kpi-eyebrow" data-i18n="batch.kpi.caution">Caution</div>
+          <div id="batch-caution" class="mini-kpi-val tabular">—</div>
+        </div>
+        <div class="card mini-kpi accent-ood">
+          <div class="kpi-eyebrow" data-i18n="batch.kpi.ood">High OOD</div>
+          <div id="batch-ood" class="mini-kpi-val tabular">—</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <h3 data-i18n="batch.dist.ood_title">Reliability Tier Breakdown</h3>
+          <p class="muted-xs" id="batch-source-label" data-i18n="batch.dist.none">No batch executed yet.</p>
+          <div id="batch-ood-bars" class="dist-container"></div>
+        </article>
+        <article class="card chart-card">
+          <h3 data-i18n="batch.dist.cluster_title">Cluster Distribution (Member 3)</h3>
+          <p class="muted-xs" data-i18n="batch.dist.cluster_sub">Farm peer-group counts across the evaluated batch</p>
+          <div id="batch-cluster-bars" class="dist-container"></div>
+        </article>
+      </div>
+
+      <article class="card table-card">
+        <div class="card-header-row">
+          <h3 data-i18n="batch.table_title">Row-Level Predictions</h3>
+          <div class="table-filters">
+            <input type="search" id="batch-search" data-i18n-placeholder="batch.search_ph" placeholder="Search Farm ID, state, crop…" />
+            <select id="batch-severity-filter">
+              <option value="ALL" data-i18n="batch.filter.all">All Statuses</option>
+              <option value="NORMAL">NORMAL</option>
+              <option value="CAUTION">CAUTION</option>
+              <option value="HIGH_OOD">HIGH_OOD</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="batch.th.id">Farm ID</th>
+                <th data-i18n="batch.th.state">State</th>
+                <th data-i18n="batch.th.planned">Planned Crop</th>
+                <th data-i18n="batch.th.year">Year</th>
+                <th data-i18n="batch.th.yield">Predicted Yield</th>
+                <th data-i18n="batch.th.rec">Recommended Crop</th>
+                <th data-i18n="batch.th.conf">Conf.</th>
+                <th data-i18n="batch.th.cluster">Cluster</th>
+                <th data-i18n="batch.th.ood">OOD Status</th>
+                <th data-i18n="batch.th.notes">Notes / Flags</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: MODEL TRANSPARENCY & ETHICS -->
+    <section id="tab-transparency" class="tab-panel" role="tabpanel">
+      <div class="card intro-card">
+        <h2 data-i18n="eth.title">Model Transparency, Data Forensics &amp; Responsible AI</h2>
+        <p class="muted-sm" data-i18n="eth.sub">All metrics below are loaded dynamically from saved evaluation JSON artifacts (artifacts/m*_metrics.json). Member 4 never retrains any model.</p>
+      </div>
+
+      <div id="model-cards-grid" class="transparency-grid"></div>
+
+      <article class="card table-card">
+        <div class="card-header-row">
+          <div>
+            <h3 data-i18n="eth.clusters_title">Cluster Peer Profiles (Member 3 · KMeans K=7)</h3>
+            <p class="muted-xs" data-i18n="eth.clusters_sub">Centroid averages in original feature units; Coconut (nuts/ha) is excluded from tonnes/ha peer yield averages.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="eth.th.id">ID</th>
+                <th data-i18n="eth.th.name">Profile Name</th>
+                <th data-i18n="eth.th.size">Size (%)</th>
+                <th>N / P / K</th>
+                <th>Temp / Hum / pH / Rain</th>
+                <th data-i18n="eth.th.dom">Dominant Crops</th>
+                <th data-i18n="eth.th.peer_yield">Peer Avg Yield (t/ha)</th>
+              </tr>
+            </thead>
+            <tbody id="clusters-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card table-card">
+        <div class="card-header-row">
+          <div>
+            <h3 data-i18n="eth.audit_title">5-Dataset Feasibility &amp; Forensics Audit</h3>
+            <p class="muted-xs" data-i18n="eth.audit_sub">Summary of all workspace files evaluated prior to modeling</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="eth.th.file">Dataset File</th>
+                <th data-i18n="eth.th.shape">Shape</th>
+                <th data-i18n="eth.th.decision">Decision</th>
+                <th data-i18n="eth.th.evidence">Audit Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <footer id="ethics-disclaimer" class="card disclaimer-card"></footer>
+    </section>
+  </main>
+
+  <!-- Sprouting Leaf Loader Overlay (Farm Advisory 3-Stage Choreography) -->
+  <div id="leaf-burst-ring" class="leaf-burst-ring" aria-hidden="true" hidden></div>
+  <div id="advisory-leaf-loader" class="advisory-leaf-loader" aria-hidden="true" hidden>
+    <div class="leaf-motion-shell">
+      <svg class="leaf-svg" viewBox="0 0 220 130" width="206" height="122" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="leafBodyGrad" x1="18" y1="98" x2="206" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#14532D" />
+            <stop offset="52%" stop-color="#1B6B44" />
+            <stop offset="100%" stop-color="#34D399" />
+          </linearGradient>
+          <linearGradient id="leafGeminiRim" x1="0" y1="120" x2="220" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#06B6D4" />
+            <stop offset="48%" stop-color="#4285F4" />
+            <stop offset="100%" stop-color="#7C3AED" />
+          </linearGradient>
+          <linearGradient id="leafShimmerGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+            <stop offset="50%" stop-color="#ECFDF5" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </linearGradient>
+          <clipPath id="leafClip">
+            <path d="M24 94 C34 38, 92 10, 200 18 C192 78, 136 116, 48 104 C38 102, 30 99, 24 94 Z" />
+          </clipPath>
+        </defs>
+        <!-- Outer Gemini-tinted rim aura -->
+        <path class="leaf-rim-glow" d="M24 94 C34 38, 92 10, 200 18 C192 78, 136 116, 48 104 C38 102, 30 99, 24 94 Z"
+              stroke="url(#leafGeminiRim)" stroke-width="5.5" stroke-linejoin="round" />
+        <!-- Petiole stem -->
+        <path d="M10 105 Q19 98 28 93" stroke="#14532D" stroke-width="4" stroke-linecap="round" />
+        <!-- Main sculpted botanical leaf body -->
+        <path d="M24 94 C34 38, 92 10, 200 18 C192 78, 136 116, 48 104 C38 102, 30 99, 24 94 Z"
+              fill="url(#leafBodyGrad)" stroke="rgba(236, 253, 245, 0.55)" stroke-width="1.4" stroke-linejoin="round" />
+        <!-- Subtle top specular sheen -->
+        <path d="M32 82 C46 42, 98 18, 190 22 C156 38, 86 58, 32 82 Z"
+              fill="rgba(255, 255, 255, 0.14)" />
+        <!-- Midrib & branching lateral veins -->
+        <g clip-path="url(#leafClip)" stroke="rgba(209, 250, 229, 0.42)" stroke-linecap="round">
+          <path d="M26 93 Q106 58 196 20" stroke-width="2.1" />
+          <path d="M62 79 Q66 56 80 42" stroke-width="1.25" />
+          <path d="M92 66 Q98 44 116 30" stroke-width="1.25" />
+          <path d="M124 53 Q132 34 150 24" stroke-width="1.15" />
+          <path d="M68 78 Q88 86 108 92" stroke-width="1.2" />
+          <path d="M102 64 Q124 72 146 74" stroke-width="1.2" />
+          <path d="M136 49 Q156 54 174 52" stroke-width="1.1" />
+          <!-- Animated stem-to-tip shimmer progress sweep -->
+          <path class="leaf-vein-shimmer" d="M26 93 Q106 58 196 20" stroke="#ECFDF5" stroke-width="3.2" stroke-dasharray="58 175" />
+          <rect class="leaf-body-shimmer" x="-90" y="0" width="76" height="130" transform="skewX(-18)" fill="url(#leafShimmerGrad)" />
+        </g>
+      </svg>
+      <div class="leaf-status-overlay">
+        <span id="leaf-status-text" class="leaf-status-text">Analyzing...</span>
+        <span class="leaf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Floating SVG Tooltip -->
+  <div id="svg-tooltip" class="svg-tooltip" hidden></div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/crop_models3d.js"></script>
+  <script src="/static/sim3d.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

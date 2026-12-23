@@ -1,0 +1,346 @@
+{
+  "selected_k": 7,
+  "yield_unit_note": "Peer average/median yields are in tonnes/ha excluding Coconut (nuts/ha).",
+  "clusters": {
+    "0": {
+      "cluster_id": 0,
+      "name": "Alkaline-Tolerant Zone (C0)",
+      "name_kn": "ಕ್ಷಾರ-ಸಹಿಷ್ಣು (ಗುಂಪು 0)",
+      "description": "Avg N=28, P=57, K=23; Temp=28.9°C, Humidity=70.7%, pH=7.11, Rainfall=62 mm.",
+      "size": 423,
+      "share_pct": 19.4,
+      "centroid": {
+        "N": 28.12,
+        "P": 57.09,
+        "K": 22.54,
+        "temperature": 28.9,
+        "humidity": 70.65,
+        "ph": 7.11,
+        "rainfall": 61.51
+      },
+      "dominant_crops": [
+        {
+          "crop": "mungbean",
+          "count": 99,
+          "share_pct": 23.4
+        },
+        {
+          "crop": "blackgram",
+          "count": 98,
+          "share_pct": 23.2
+        },
+        {
+          "crop": "lentil",
+          "count": 94,
+          "share_pct": 22.2
+        },
+        {
+          "crop": "mothbeans",
+          "count": 58,
+          "share_pct": 13.7
+        },
+        {
+          "crop": "papaya",
+          "count": 39,
+          "share_pct": 9.2
+        }
+      ],
+      "mapped_yield_crops_tonnes": [
+        "Moong(Green Gram)",
+        "Urad",
+        "Masoor",
+        "Moth"
+      ],
+      "peer_avg_yield_tonnes_ha": 0.58,
+      "peer_median_yield_tonnes_ha": 0.56,
+      "coconut_note": null
+    },
+    "1": {
+      "cluster_id": 1,
+      "name": "High-RAINFALL Balanced Zone (C1)",
+      "name_kn": "ಸಮತೋಲಿತ ಹವಾಮಾನ (ಗುಂಪು 1)",
+      "description": "Avg N=78, P=44, K=38; Temp=26.0°C, Humidity=77.3%, pH=6.65, Rainfall=195 mm.",
+      "size": 334,
+      "share_pct": 15.3,
+      "centroid": {
+        "N": 78.17,
+        "P": 44.36,
+        "K": 38.46,
+        "temperature": 26.02,
+        "humidity": 77.33,
+        "ph": 6.65,
+        "rainfall": 195.36
+      },
+      "dominant_crops": [
+        {
+          "crop": "jute",
+          "count": 99,
+          "share_pct": 29.6
+        },
+        {
+          "crop": "rice",
+          "count": 97,
+          "share_pct": 29.0
+        },
+        {
+          "crop": "coffee",
+          "count": 80,
+          "share_pct": 24.0
+        },
+        {
+          "crop": "papaya",
+          "count": 49,
+          "share_pct": 14.7
+        },
+        {
+          "crop": "coconut",
+          "count": 5,
+          "share_pct": 1.5
+        }
+      ],
+      "mapped_yield_crops_tonnes": [
+        "Jute",
+        "Rice"
+      ],
+      "peer_avg_yield_tonnes_ha": 2.92,
+      "peer_median_yield_tonnes_ha": 2.26,
+      "coconut_note": "Includes Coconut (excluded from tonnes/ha avg; median ≈ 8492 nuts/ha)."
+    },
+    "2": {
+      "cluster_id": 2,
+      "name": "Acidic-Soil Zone (C2)",
+      "name_kn": "ಆಮ್ಲೀಯ ಮಣ್ಣು (ಗುಂಪು 2)",
+      "description": "Avg N=20, P=46, K=25; Temp=29.8°C, Humidity=49.9%, pH=5.41, Rainfall=103 mm.",
+      "size": 197,
+      "share_pct": 9.1,
+      "centroid": {
+        "N": 20.26,
+        "P": 45.58,
+        "K": 24.52,
+        "temperature": 29.84,
+        "humidity": 49.88,
+        "ph": 5.41,
+        "rainfall": 102.99
+      },
+      "dominant_crops": [
+        {
+          "crop": "mango",
+          "count": 87,
+          "share_pct": 44.2
+        },
+        {
+          "crop": "pigeonpeas",
+          "count": 68,
+          "share_pct": 34.5
+        },
+        {
+          "crop": "mothbeans",
+          "count": 41,
+          "share_pct": 20.8
+        },
+        {
+          "crop": "lentil",
+          "count": 1,
+          "share_pct": 0.5
+        }
+      ],
+      "mapped_yield_crops_tonnes": [
+        "Arhar/Tur",
+        "Moth",
+        "Masoor"
+      ],
+      "peer_avg_yield_tonnes_ha": 0.82,
+      "peer_median_yield_tonnes_ha": 0.71,
+      "coconut_note": null
+    },
+    "3": {
+      "cluster_id": 3,
+      "name": "High-PK Orchard/Fruit · Acidic-Soil Zone (C3)",
+      "name_kn": "ಅಧಿಕ-PK ಹಣ್ಣಿನ ತೋಟ · ಆಮ್ಲೀಯ ಮಣ್ಣು (ಗುಂಪು 3)",
+      "description": "Avg N=22, P=133, K=200; Temp=23.3°C, Humidity=87.1%, pH=5.98, Rainfall=91 mm.",
+      "size": 198,
+      "share_pct": 9.1,
+      "centroid": {
+        "N": 22.02,
+        "P": 133.34,
+        "K": 199.98,
+        "temperature": 23.29,
+        "humidity": 87.1,
+        "ph": 5.98,
+        "rainfall": 91.11
+      },
+      "dominant_crops": [
+        {
+          "crop": "grapes",
+          "count": 99,
+          "share_pct": 50.0
+        },
+        {
+          "crop": "apple",
+          "count": 99,
+          "share_pct": 50.0
+        }
+      ],
+      "mapped_yield_crops_tonnes": [],
+      "peer_avg_yield_tonnes_ha": null,
+      "peer_median_yield_tonnes_ha": null,
+      "coconut_note": null
+    },
+    "4": {
+      "cluster_id": 4,
+      "name": "Low-Nutrient Hardy Zone (C4)",
+      "name_kn": "ಕಡಿಮೆ ಪೋಷಕಾಂಶ ಸಹಿಷ್ಣು (ಗುಂಪು 4)",
+      "description": "Avg N=20, P=18, K=28; Temp=23.6°C, Humidity=92.3%, pH=6.46, Rainfall=130 mm.",
+      "size": 286,
+      "share_pct": 13.1,
+      "centroid": {
+        "N": 19.96,
+        "P": 17.96,
+        "K": 27.73,
+        "temperature": 23.61,
+        "humidity": 92.31,
+        "ph": 6.46,
+        "rainfall": 130.11
+      },
+      "dominant_crops": [
+        {
+          "crop": "pomegranate",
+          "count": 99,
+          "share_pct": 34.6
+        },
+        {
+          "crop": "coconut",
+          "count": 93,
+          "share_pct": 32.5
+        },
+        {
+          "crop": "orange",
+          "count": 89,
+          "share_pct": 31.1
+        },
+        {
+          "crop": "papaya",
+          "count": 4,
+          "share_pct": 1.4
+        },
+        {
+          "crop": "pigeonpeas",
+          "count": 1,
+          "share_pct": 0.3
+        }
+      ],
+      "mapped_yield_crops_tonnes": [
+        "Arhar/Tur"
+      ],
+      "peer_avg_yield_tonnes_ha": 0.97,
+      "peer_median_yield_tonnes_ha": 0.78,
+      "coconut_note": "Includes Coconut (excluded from tonnes/ha avg; median ≈ 8492 nuts/ha)."
+    },
+    "5": {
+      "cluster_id": 5,
+      "name": "Cool-Climate Zone (C5)",
+      "name_kn": "ತಂಪಾದ ಹವಾಮಾನ (ಗುಂಪು 5)",
+      "description": "Avg N=30, P=68, K=47; Temp=19.5°C, Humidity=22.1%, pH=6.50, Rainfall=96 mm.",
+      "size": 219,
+      "share_pct": 10.1,
+      "centroid": {
+        "N": 29.55,
+        "P": 67.61,
+        "K": 47.13,
+        "temperature": 19.51,
+        "humidity": 22.06,
+        "ph": 6.5,
+        "rainfall": 96.45
+      },
+      "dominant_crops": [
+        {
+          "crop": "chickpea",
+          "count": 99,
+          "share_pct": 45.2
+        },
+        {
+          "crop": "kidneybeans",
+          "count": 99,
+          "share_pct": 45.2
+        },
+        {
+          "crop": "pigeonpeas",
+          "count": 15,
+          "share_pct": 6.8
+        },
+        {
+          "crop": "lentil",
+          "count": 4,
+          "share_pct": 1.8
+        },
+        {
+          "crop": "maize",
+          "count": 2,
+          "share_pct": 0.9
+        }
+      ],
+      "mapped_yield_crops_tonnes": [
+        "Gram",
+        "Peas & beans (Pulses)",
+        "Arhar/Tur",
+        "Masoor",
+        "Maize"
+      ],
+      "peer_avg_yield_tonnes_ha": 1.88,
+      "peer_median_yield_tonnes_ha": 1.02,
+      "coconut_note": null
+    },
+    "6": {
+      "cluster_id": 6,
+      "name": "High-N Intensive Zone (C6)",
+      "name_kn": "ಅಧಿಕ-ಸಾರಜನಕ ತೀವ್ರ ಕೃಷಿ (ಗುಂಪು 6)",
+      "description": "Avg N=99, P=42, K=38; Temp=25.7°C, Humidity=80.0%, pH=6.42, Rainfall=71 mm.",
+      "size": 519,
+      "share_pct": 23.9,
+      "centroid": {
+        "N": 99.22,
+        "P": 42.05,
+        "K": 38.06,
+        "temperature": 25.66,
+        "humidity": 80.0,
+        "ph": 6.42,
+        "rainfall": 71.14
+      },
+      "dominant_crops": [
+        {
+          "crop": "banana",
+          "count": 99,
+          "share_pct": 19.1
+        },
+        {
+          "crop": "watermelon",
+          "count": 99,
+          "share_pct": 19.1
+        },
+        {
+          "crop": "muskmelon",
+          "count": 99,
+          "share_pct": 19.1
+        },
+        {
+          "crop": "cotton",
+          "count": 99,
+          "share_pct": 19.1
+        },
+        {
+          "crop": "maize",
+          "count": 95,
+          "share_pct": 18.3
+        }
+      ],
+      "mapped_yield_crops_tonnes": [
+        "Banana",
+        "Cotton(lint)",
+        "Maize"
+      ],
+      "peer_avg_yield_tonnes_ha": 6.34,
+      "peer_median_yield_tonnes_ha": 1.98,
+      "coconut_note": null
+    }
+  }
+}

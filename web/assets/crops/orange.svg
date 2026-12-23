@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="orange">
+  <defs>
+    <radialGradient id="bg_orange" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </radialGradient>
+    <filter id="sh_orange" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="240" height="180" rx="18" fill="url(#bg_orange)"/>
+  <ellipse cx="120" cy="144" rx="58" ry="10" fill="#0F172A" opacity="0.10"/>
+  <g filter="url(#sh_orange)">
+    <path d="M120 44 C120 32, 126 26, 132 24" stroke="#713F12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M124 38 C138 22, 164 24, 168 42 C152 48, 134 46, 124 38Z" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><circle cx="120" cy="94" r="48" fill="#F97316" stroke="#C2410C" stroke-width="1.6"/><circle cx="102" cy="76" r="14" fill="#FDBA74" opacity="0.38"/><circle cx="96" cy="108" r="2" fill="#9A3412" opacity="0.45"/><circle cx="114" cy="120" r="2" fill="#9A3412" opacity="0.45"/><circle cx="144" cy="104" r="2" fill="#9A3412" opacity="0.45"/><circle cx="136" cy="78" r="2" fill="#9A3412" opacity="0.45"/><circle cx="152" cy="88" r="1.8" fill="#9A3412" opacity="0.45"/>
+  </g>
+  <text x="120" y="167" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em" fill="#1E293B" opacity="0.72">ORANGE</text>
+</svg>

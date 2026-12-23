@@ -1,0 +1,94 @@
+{
+  "feature_order": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "numeric_features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "categorical_features": [],
+  "target_col": null,
+  "n_rows": 2176,
+  "numeric_stats": {
+    "N": {
+      "min": 0.0,
+      "max": 140.0,
+      "p05": 4.0,
+      "p95": 116.0,
+      "median": 37.0,
+      "mean": 50.566176,
+      "std": 36.945275
+    },
+    "P": {
+      "min": 5.0,
+      "max": 145.0,
+      "p05": 10.0,
+      "p95": 133.0,
+      "median": 51.0,
+      "mean": 53.361673,
+      "std": 33.001493
+    },
+    "K": {
+      "min": 5.0,
+      "max": 205.0,
+      "p05": 15.0,
+      "p95": 199.0,
+      "median": 32.0,
+      "mean": 48.170496,
+      "std": 50.649013
+    },
+    "temperature": {
+      "min": 8.825675,
+      "max": 43.675493,
+      "p05": 17.909333,
+      "p95": 34.071301,
+      "median": 25.600938,
+      "mean": 25.61917,
+      "std": 5.068751
+    },
+    "humidity": {
+      "min": 14.25804,
+      "max": 99.981876,
+      "p05": 19.383774,
+      "p95": 94.385655,
+      "median": 80.464995,
+      "mean": 71.476536,
+      "std": 22.259773
+    },
+    "ph": {
+      "min": 3.504752,
+      "max": 9.935091,
+      "p05": 5.432197,
+      "p95": 7.746987,
+      "median": 6.428717,
+      "mean": 6.471088,
+      "std": 0.774472
+    },
+    "rainfall": {
+      "min": 20.211267,
+      "max": 298.560117,
+      "p05": 33.753128,
+      "p95": 209.551813,
+      "median": 94.762562,
+      "mean": 103.333414,
+      "std": 54.813275
+    }
+  },
+  "categorical_stats": {},
+  "extra_meta": {
+    "unsupervised": true,
+    "selected_k": 7,
+    "centroid_distance_p95": 2.5436
+  }
+}

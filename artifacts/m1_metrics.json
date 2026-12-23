@@ -1,0 +1,83 @@
+{
+  "member": "Member 1 — Crop Yield Regression",
+  "dataset": "data/india_crop_yield.csv",
+  "n_total_rows": 19665,
+  "n_train_rows": 16440,
+  "n_test_rows": 3225,
+  "split_strategy": "Chronological: Crop_Year <= 2016 (train) vs >= 2017 (test)",
+  "target_transform": "log1p / expm1 via TransformedTargetRegressor",
+  "dropped_leakage_columns": [
+    "Production"
+  ],
+  "selected_model": "HistGradientBoostingRegressor",
+  "test_metrics": {
+    "r2_log1p": 0.9336,
+    "rmsle": 0.2813,
+    "r2_raw_all": 0.8043,
+    "mae_raw_all": 20.1692,
+    "rmse_raw_all": 364.7986,
+    "r2_non_coconut_tonnes": 0.6068,
+    "mae_non_coconut_tonnes": 1.4584,
+    "rmse_non_coconut_tonnes": 9.0031
+  },
+  "model_comparison": [
+    {
+      "model": "HistGradientBoostingRegressor",
+      "cv_r2_log1p_mean": 0.9031,
+      "cv_r2_log1p_std": 0.0276,
+      "cv_rmsle_mean": 0.3507,
+      "r2_log1p": 0.9336,
+      "rmsle": 0.2813,
+      "r2_raw_all": 0.8043,
+      "mae_raw_all": 20.1692,
+      "rmse_raw_all": 364.7986,
+      "r2_non_coconut_tonnes": 0.6068,
+      "mae_non_coconut_tonnes": 1.4584,
+      "rmse_non_coconut_tonnes": 9.0031
+    },
+    {
+      "model": "RandomForestRegressor",
+      "cv_r2_log1p_mean": 0.9051,
+      "cv_r2_log1p_std": 0.0214,
+      "cv_rmsle_mean": 0.3485,
+      "r2_log1p": 0.9082,
+      "rmsle": 0.3308,
+      "r2_raw_all": 0.9671,
+      "mae_raw_all": 10.347,
+      "rmse_raw_all": 149.5419,
+      "r2_non_coconut_tonnes": 0.6221,
+      "mae_non_coconut_tonnes": 1.4168,
+      "rmse_non_coconut_tonnes": 8.8269
+    },
+    {
+      "model": "Ridge (alpha=1.0)",
+      "cv_r2_log1p_mean": 0.847,
+      "cv_r2_log1p_std": 0.0343,
+      "cv_rmsle_mean": 0.4426,
+      "r2_log1p": 0.8378,
+      "rmsle": 0.4398,
+      "r2_raw_all": 0.7792,
+      "mae_raw_all": 28.0742,
+      "rmse_raw_all": 387.4936,
+      "r2_non_coconut_tonnes": 0.4698,
+      "mae_non_coconut_tonnes": 2.2999,
+      "rmse_non_coconut_tonnes": 10.4549
+    },
+    {
+      "model": "DummyRegressor (median)",
+      "cv_r2_log1p_mean": -0.1272,
+      "cv_r2_log1p_std": 0.0186,
+      "cv_rmsle_mean": 1.2118,
+      "r2_log1p": -0.162,
+      "rmsle": 1.1771,
+      "r2_raw_all": -0.0069,
+      "mae_raw_all": 68.8381,
+      "rmse_raw_all": 827.5166,
+      "r2_non_coconut_tonnes": -0.0669,
+      "mae_non_coconut_tonnes": 4.0463,
+      "rmse_non_coconut_tonnes": 14.8312
+    }
+  ],
+  "unit_note": "Coconut yield is measured in nuts/ha; all other 54 crops are in tonnes/ha.",
+  "national_rate_note": "Fertilizer/Area and Pesticide/Area have 1 unique value per Crop_Year (annual national rates)."
+}

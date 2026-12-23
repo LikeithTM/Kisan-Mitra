@@ -1,0 +1,116 @@
+{
+  "feature_order": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "numeric_features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "categorical_features": [],
+  "target_col": "label",
+  "n_rows": 1740,
+  "numeric_stats": {
+    "N": {
+      "min": 0.0,
+      "max": 140.0,
+      "p05": 4.0,
+      "p95": 116.0,
+      "median": 37.0,
+      "mean": 50.628161,
+      "std": 37.051846
+    },
+    "P": {
+      "min": 5.0,
+      "max": 145.0,
+      "p05": 9.0,
+      "p95": 133.0,
+      "median": 51.0,
+      "mean": 53.316092,
+      "std": 33.026027
+    },
+    "K": {
+      "min": 5.0,
+      "max": 205.0,
+      "p05": 15.0,
+      "p95": 200.0,
+      "median": 32.0,
+      "mean": 48.135057,
+      "std": 50.664931
+    },
+    "temperature": {
+      "min": 8.825675,
+      "max": 43.675493,
+      "p05": 17.928427,
+      "p95": 33.867919,
+      "median": 25.559294,
+      "mean": 25.565793,
+      "std": 5.011257
+    },
+    "humidity": {
+      "min": 14.27328,
+      "max": 99.981876,
+      "p05": 19.436877,
+      "p95": 94.430167,
+      "median": 80.547206,
+      "mean": 71.454124,
+      "std": 22.260491
+    },
+    "ph": {
+      "min": 3.510404,
+      "max": 9.935091,
+      "p05": 5.417198,
+      "p95": 7.746776,
+      "median": 6.422961,
+      "mean": 6.465165,
+      "std": 0.781267
+    },
+    "rainfall": {
+      "min": 20.211267,
+      "max": 295.92488,
+      "p05": 34.918779,
+      "p95": 209.542438,
+      "median": 94.867624,
+      "mean": 103.521472,
+      "std": 54.919573
+    }
+  },
+  "categorical_stats": {},
+  "extra_meta": {
+    "classes": [
+      "apple",
+      "banana",
+      "blackgram",
+      "chickpea",
+      "coconut",
+      "coffee",
+      "cotton",
+      "grapes",
+      "jute",
+      "kidneybeans",
+      "lentil",
+      "maize",
+      "mango",
+      "mothbeans",
+      "mungbean",
+      "muskmelon",
+      "orange",
+      "papaya",
+      "pigeonpeas",
+      "pomegranate",
+      "rice",
+      "watermelon"
+    ],
+    "n_classes": 22
+  }
+}

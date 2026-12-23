@@ -1,0 +1,17 @@
+# KisanMitra — Project 11 (ML Hackathon Suite)
+# Tested on Windows + Python 3.11 + Jupyter + FastAPI
+numpy>=2.0.0,<3.0.0
+pandas>=2.2.0,<3.0.0
+scikit-learn>=1.6.0,<2.0.0
+scipy>=1.14.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+matplotlib>=3.9.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+python-multipart>=0.0.9,<1.0.0
+httpx>=0.27.0,<1.0.0
+jupyter>=1.1.0,<2.0.0
+nbformat>=5.10.0,<6.0.0
+nbconvert>=7.16.0,<8.0.0
+ipykernel>=6.29.0,<7.0.0
